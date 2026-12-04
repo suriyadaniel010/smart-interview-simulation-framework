@@ -4,6 +4,24 @@ An AI interview platform that combines an adaptive **LLM interviewer** with **re
 
 > Major Project (Phase-II), B.E. Computer Science and Engineering, Dr. T. Thimmaiah Institute of Technology, Kolar Gold Fields (VTU), 2026-27. Won 1st place in the Innovative Project category at the internal project expo.
 
+## Screenshots
+
+![Live interview with 3D avatar](03-live-interview.png)
+
+| Voice verification | Face liveness check |
+|---|---|
+| ![Voice verification](04-voice-verification.png) | ![Face liveness](05-face-liveness.png) |
+
+![Recruiter dashboard](06-recruiter-dashboard.png)
+
+![Sample scored report](07-sample-report.png)
+
+## How it works
+
+![Interview pipeline](02-pipeline.png)
+
+![System architecture](01-architecture.png)
+
 ## Features
 
 - **Voice-only interview:** the candidate speaks, and the answer is evaluated after about 5 seconds of silence. If the candidate keeps speaking, it counts as the same answer.
