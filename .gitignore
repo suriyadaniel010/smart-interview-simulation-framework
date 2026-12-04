@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+.next/
+out/
+
+# Env
+.env
+*.env.local
+
+# Storage
+backend/storage/audio/*
+backend/storage/reports/*
+backend/storage/recordings/*
+backend/storage/voice_enrollment/*
+!backend/storage/audio/.gitkeep
+!backend/storage/reports/.gitkeep
+!backend/storage/recordings/.gitkeep
+!backend/storage/voice_enrollment/.gitkeep
+
+# Tooling caches / build artifacts
+# Note: package-lock.json is intentionally NOT ignored -- an application (as
+# opposed to a library) should always commit its lockfile so every install
+# (local, CI, production) resolves the exact same dependency versions.
+.pytest_cache/
+.ruff_cache/
+*.tsbuildinfo
+coverage/
+htmlcov/
+.coverage
+
+# OS
+.DS_Store
+
+# Local non-Docker development
+backend/.venv/
+backend/.env
+frontend/.env.local
+frontend/node_modules/
+frontend/.next/
+.runtime/

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 28%,#20394a,#08121b 68%,#020508)}#c{width:100%;height:100%;display:block}.badge,.state{position:fixed;color:#e8fbff;background:#07131dcc;border:1px solid #4ed8ff66;padding:7px 11px;border-radius:999px;font:600 11px system-ui;letter-spacing:.04em}.badge{left:14px;top:12px}.state{left:50%;bottom:12px;transform:translateX(-50%)}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/","@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3/lib/three-vrm.module.min.js"}}</script></head><body><canvas id="c"></canvas><div class="badge">3D AI INTERVIEWER</div><div id="state" class="state">READY</div>
+<script type="module">
+import * as THREE from 'three';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';import{VRMLoaderPlugin,VRMUtils}from'@pixiv/three-vrm';
+const canvas=document.getElementById('c'),label=document.getElementById('state');const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(25,1,.1,30);camera.position.set(0,1.53,1.18);scene.add(new THREE.HemisphereLight(0xffffff,0x26394d,2.1));const key=new THREE.DirectionalLight(0xffffff,3);key.position.set(1.8,2.8,2.5);scene.add(key);const rim=new THREE.DirectionalLight(0x59cfff,1.2);rim.position.set(-2,2,-1);scene.add(rim);
+let vrm,head,neck,chest,lUpper,rUpper,lLower,rLower,clock=new THREE.Clock(),mode='idle',blinkUntil=0;let audio={amplitude:0,low:0,mid:0,high:0},smooth={aa:0,ih:0,ou:0,ee:0,oh:0};
+function exp(n,v){try{vrm?.expressionManager?.setValue(n,Math.max(0,Math.min(1,v)))}catch{}}function clearMouth(){['aa','ih','ou','ee','oh'].forEach(n=>exp(n,0))}function blink(){blinkUntil=performance.now()+135}
+const loader=new GLTFLoader();loader.register(p=>new VRMLoaderPlugin(p));loader.load('/avatar-model.vrm',g=>{vrm=g.userData.vrm;if(!vrm){label.textContent='MODEL ERROR';return}VRMUtils.removeUnnecessaryVertices(vrm.scene);VRMUtils.removeUnnecessaryJoints(vrm.scene);vrm.scene.rotation.y=Math.PI;scene.add(vrm.scene);const h=vrm.humanoid;head=h?.getNormalizedBoneNode('head');neck=h?.getNormalizedBoneNode('neck');chest=h?.getNormalizedBoneNode('chest');lUpper=h?.getNormalizedBoneNode('leftUpperArm');rUpper=h?.getNormalizedBoneNode('rightUpperArm');lLower=h?.getNormalizedBoneNode('leftLowerArm');rLower=h?.getNormalizedBoneNode('rightLowerArm');label.textContent='READY';setInterval(()=>{if(Math.random()>.18)blink()},3900)},undefined,()=>label.textContent='MODEL LOAD ERROR');
+// Used to force audio/mouth to zero on any state message that wasn't
+// 'speaking' -- so a backchannel cue (playCue in lib/voice.ts) or the
+// "please be visible in the camera" prompt, both of which speak real audio
+// while the app's own phase/state stays 'listening' or 'idle', could never
+// move the avatar's mouth: this handler stomped the amplitude back to 0 the
+// instant it arrived, and the render loop below only animated the mouth
+// when mode==='speaking' anyway. Lip-sync is now driven by whether audio is
+// actually flowing (see `speaking` in the render loop), not by which named
+// phase the app happens to be in -- so it's correct for every spoken line,
+// not only the main question/answer path.
+addEventListener('message',e=>{const d=e.data||{};if(d.type==='avatar-state'){mode=d.state||'idle';label.textContent=mode==='speaking'?'SPEAKING':mode==='listening'?'LISTENING':'READY'}if(d.type==='avatar-audio-frame'){audio={amplitude:+d.amplitude||0,low:+d.low||0,mid:+d.mid||0,high:+d.high||0}}});
+function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}addEventListener('resize',resize);resize();
+function poseArms(){if(lUpper){lUpper.rotation.z=THREE.MathUtils.lerp(lUpper.rotation.z,1.18,.16);lUpper.rotation.x=THREE.MathUtils.lerp(lUpper.rotation.x,.08,.16)}if(rUpper){rUpper.rotation.z=THREE.MathUtils.lerp(rUpper.rotation.z,-1.18,.16);rUpper.rotation.x=THREE.MathUtils.lerp(rUpper.rotation.x,.08,.16)}if(lLower)lLower.rotation.y=THREE.MathUtils.lerp(lLower.rotation.y,-.20,.12);if(rLower)rLower.rotation.y=THREE.MathUtils.lerp(rLower.rotation.y,.20,.12)}
+function loop(){requestAnimationFrame(loop);const dt=clock.getDelta(),t=clock.elapsedTime,now=performance.now();if(vrm){poseArms();const speaking=mode==='speaking'||audio.amplitude>.02,amp=audio.amplitude,emph=speaking?Math.min(1,amp*1.3):0;if(head){
+  // Two slow, incommensurate sine waves (no shared period) instead of one
+  // fast oscillation tied directly to amplitude -- a single sinusoid reads as
+  // a mechanical, metronomic "nod" once amplitude drives it; summing two
+  // unrelated slow frequencies at low amplitude looks like natural small
+  // head movement instead, with no repeating pattern and no downward bias.
+  const idleX=.006*Math.sin(t*1.35),idleY=.006*Math.sin(t*.72),idleZ=.003*Math.sin(t*.52);
+  head.rotation.x=idleX+(speaking?emph*.016*Math.sin(t*1.05)+emph*.007*Math.sin(t*2.35+1.7):0);
+  head.rotation.y=idleY+(speaking?emph*.014*Math.sin(t*0.78+0.6):0);
+  head.rotation.z=idleZ+(speaking?emph*.007*Math.sin(t*0.93+2.1):0);
+}if(neck)neck.rotation.y=.004*Math.sin(t*.55)+(speaking?emph*.007*Math.sin(t*1.15+0.4):0);if(chest)chest.rotation.z=.002*Math.sin(t*.75)+(speaking?emph*.003*Math.sin(t*0.85+1.2):0);const b=now<blinkUntil?1:0;exp('blink',b);exp('blinkLeft',b);exp('blinkRight',b);if(speaking&&audio.amplitude>.02){const a=Math.min(.58,audio.amplitude*.80),low=audio.low,mid=audio.mid,high=audio.high;const target={aa:a*(.34+low*.62),oh:a*(.16+low*.55),ou:a*(.10+low*.40),ih:a*(.12+mid*.50),ee:a*(.07+high*.45)};for(const k of Object.keys(smooth)){const rate=target[k]>smooth[k]?.48:.19;smooth[k]=smooth[k]+(target[k]-smooth[k])*rate}for(const [k,v] of Object.entries(smooth))exp(k,v)}else{for(const k of Object.keys(smooth))smooth[k]*=.22;if(Object.values(smooth).every(v=>v<.01)){clearMouth();for(const k of Object.keys(smooth))smooth[k]=0}else for(const[k,v]of Object.entries(smooth))exp(k,v)}vrm.update(dt)}renderer.render(scene,camera)}loop();
+</script></body></html>

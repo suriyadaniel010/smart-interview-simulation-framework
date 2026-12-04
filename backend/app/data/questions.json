@@ -1,0 +1,370 @@
+{
+  "questions": [
+    {
+      "id": "algorithms_and_application_01",
+      "text": "How does linear regression predict a value such as house price?",
+      "round": "algorithms_and_application",
+      "difficulty": "easy",
+      "category": "algorithms_and_application"
+    },
+    {
+      "id": "algorithms_and_application_02",
+      "text": "What is logistic regression commonly used for?",
+      "round": "algorithms_and_application",
+      "difficulty": "easy",
+      "category": "algorithms_and_application"
+    },
+    {
+      "id": "algorithms_and_application_03",
+      "text": "How does K-nearest neighbours make a prediction?",
+      "round": "algorithms_and_application",
+      "difficulty": "easy",
+      "category": "algorithms_and_application"
+    },
+    {
+      "id": "algorithms_and_application_04",
+      "text": "What is a decision tree in simple terms?",
+      "round": "algorithms_and_application",
+      "difficulty": "easy",
+      "category": "algorithms_and_application"
+    },
+    {
+      "id": "algorithms_and_application_05",
+      "text": "When would you use classification instead of regression?",
+      "round": "algorithms_and_application",
+      "difficulty": "easy",
+      "category": "algorithms_and_application"
+    },
+    {
+      "id": "algorithms_and_application_06",
+      "text": "What is clustering, and where can it be useful?",
+      "round": "algorithms_and_application",
+      "difficulty": "easy",
+      "category": "algorithms_and_application"
+    },
+    {
+      "id": "algorithms_and_application_07",
+      "text": "Name one advantage of a decision tree.",
+      "round": "algorithms_and_application",
+      "difficulty": "easy",
+      "category": "algorithms_and_application"
+    },
+    {
+      "id": "algorithms_and_application_08",
+      "text": "What is the basic idea behind random forest?",
+      "round": "algorithms_and_application",
+      "difficulty": "easy",
+      "category": "algorithms_and_application"
+    },
+    {
+      "id": "algorithms_and_application_09",
+      "text": "How would you choose a model for a small student project?",
+      "round": "algorithms_and_application",
+      "difficulty": "easy",
+      "category": "algorithms_and_application"
+    },
+    {
+      "id": "algorithms_and_application_10",
+      "text": "What is the role of an algorithm in machine learning?",
+      "round": "algorithms_and_application",
+      "difficulty": "easy",
+      "category": "algorithms_and_application"
+    },
+    {
+      "id": "algorithms_and_application_11",
+      "text": "How could an ML model predict house prices?",
+      "round": "algorithms_and_application",
+      "difficulty": "easy",
+      "category": "algorithms_and_application"
+    },
+    {
+      "id": "algorithms_and_application_12",
+      "text": "Give one practical application of classification.",
+      "round": "algorithms_and_application",
+      "difficulty": "easy",
+      "category": "algorithms_and_application"
+    },
+    {
+      "id": "project_and_workplace_01",
+      "text": "Briefly explain one project you worked on and your contribution.",
+      "round": "project_and_workplace",
+      "difficulty": "easy",
+      "category": "project_and_workplace"
+    },
+    {
+      "id": "project_and_workplace_02",
+      "text": "How would you explain your ML project to a non-technical person?",
+      "round": "project_and_workplace",
+      "difficulty": "easy",
+      "category": "project_and_workplace"
+    },
+    {
+      "id": "project_and_workplace_03",
+      "text": "What would you do if your model performs well in testing but poorly after deployment?",
+      "round": "project_and_workplace",
+      "difficulty": "easy",
+      "category": "project_and_workplace"
+    },
+    {
+      "id": "project_and_workplace_04",
+      "text": "How do you check whether your project output is correct?",
+      "round": "project_and_workplace",
+      "difficulty": "easy",
+      "category": "project_and_workplace"
+    },
+    {
+      "id": "project_and_workplace_05",
+      "text": "What did you learn from a technical problem in one of your projects?",
+      "round": "project_and_workplace",
+      "difficulty": "easy",
+      "category": "project_and_workplace"
+    },
+    {
+      "id": "project_and_workplace_06",
+      "text": "How would you work with a teammate who has a different technical idea?",
+      "round": "project_and_workplace",
+      "difficulty": "easy",
+      "category": "project_and_workplace"
+    },
+    {
+      "id": "project_and_workplace_07",
+      "text": "What steps would you follow to deploy a simple ML model?",
+      "round": "project_and_workplace",
+      "difficulty": "easy",
+      "category": "project_and_workplace"
+    },
+    {
+      "id": "project_and_workplace_08",
+      "text": "What would you improve in your project if you had more time?",
+      "round": "project_and_workplace",
+      "difficulty": "easy",
+      "category": "project_and_workplace"
+    },
+    {
+      "id": "project_and_workplace_09",
+      "text": "How would you present model results to your project guide or manager?",
+      "round": "project_and_workplace",
+      "difficulty": "easy",
+      "category": "project_and_workplace"
+    },
+    {
+      "id": "project_and_workplace_10",
+      "text": "What is one important responsibility of an entry-level ML engineer?",
+      "round": "project_and_workplace",
+      "difficulty": "easy",
+      "category": "project_and_workplace"
+    },
+    {
+      "id": "project_and_workplace_11",
+      "text": "How do you continue learning a technology you do not know?",
+      "round": "project_and_workplace",
+      "difficulty": "easy",
+      "category": "project_and_workplace"
+    },
+    {
+      "id": "project_and_workplace_12",
+      "text": "Why are testing and monitoring important after deployment?",
+      "round": "project_and_workplace",
+      "difficulty": "easy",
+      "category": "project_and_workplace"
+    },
+    {
+      "id": "professional_intro_01",
+      "text": "Please introduce yourself and highlight the experience most relevant to a Machine Learning Engineer role.",
+      "round": "ml_basics",
+      "difficulty": "easy",
+      "category": "professional_profile"
+    },
+    {
+      "id": "professional_intro_02",
+      "text": "What motivated you to choose machine learning as a career direction?",
+      "round": "ml_basics",
+      "difficulty": "easy",
+      "category": "professional_profile"
+    },
+    {
+      "id": "professional_intro_03",
+      "text": "Which technical skill are you most confident in, and how have you applied it?",
+      "round": "ml_basics",
+      "difficulty": "easy",
+      "category": "professional_profile"
+    },
+    {
+      "id": "professional_intro_04",
+      "text": "Describe one project you are proud of and your specific contribution to it.",
+      "round": "ml_basics",
+      "difficulty": "easy",
+      "category": "professional_profile"
+    },
+    {
+      "id": "professional_intro_05",
+      "text": "What type of machine-learning problems are you most interested in solving?",
+      "round": "ml_basics",
+      "difficulty": "easy",
+      "category": "professional_profile"
+    },
+    {
+      "id": "professional_intro_06",
+      "text": "How do you approach learning a technology that is new to you?",
+      "round": "ml_basics",
+      "difficulty": "easy",
+      "category": "professional_profile"
+    },
+    {
+      "id": "professional_intro_07",
+      "text": "Tell me about a technical challenge you faced and how you handled it.",
+      "round": "ml_basics",
+      "difficulty": "medium",
+      "category": "professional_profile"
+    },
+    {
+      "id": "professional_intro_08",
+      "text": "How would your teammates describe the way you work in a group?",
+      "round": "ml_basics",
+      "difficulty": "medium",
+      "category": "professional_profile"
+    },
+    {
+      "id": "professional_intro_09",
+      "text": "What are your short-term career goals as a new graduate?",
+      "round": "ml_basics",
+      "difficulty": "medium",
+      "category": "professional_profile"
+    },
+    {
+      "id": "professional_intro_10",
+      "text": "Which part of your academic background best prepared you for this role?",
+      "round": "ml_basics",
+      "difficulty": "medium",
+      "category": "professional_profile"
+    },
+    {
+      "id": "professional_intro_11",
+      "text": "How do you organize your work when a project has multiple deadlines?",
+      "round": "ml_basics",
+      "difficulty": "medium",
+      "category": "professional_profile"
+    },
+    {
+      "id": "professional_intro_12",
+      "text": "Why should a team consider you for an entry-level Machine Learning Engineer position?",
+      "round": "ml_basics",
+      "difficulty": "medium",
+      "category": "professional_profile"
+    },
+    {
+      "id": "core_ml_01",
+      "text": "What is machine learning, and can you give one practical example?",
+      "round": "data_and_evaluation",
+      "difficulty": "easy",
+      "category": "core_ml"
+    },
+    {
+      "id": "core_ml_02",
+      "text": "What is supervised learning, and when would you use it?",
+      "round": "data_and_evaluation",
+      "difficulty": "easy",
+      "category": "core_ml"
+    },
+    {
+      "id": "core_ml_03",
+      "text": "What is the difference between classification and regression?",
+      "round": "data_and_evaluation",
+      "difficulty": "easy",
+      "category": "core_ml"
+    },
+    {
+      "id": "core_ml_04",
+      "text": "What is unsupervised learning, and where can it be useful?",
+      "round": "data_and_evaluation",
+      "difficulty": "easy",
+      "category": "core_ml"
+    },
+    {
+      "id": "core_ml_05",
+      "text": "What are features and labels in a machine-learning dataset?",
+      "round": "data_and_evaluation",
+      "difficulty": "easy",
+      "category": "core_ml"
+    },
+    {
+      "id": "core_ml_06",
+      "text": "Why do we separate training, validation, and test data?",
+      "round": "data_and_evaluation",
+      "difficulty": "easy",
+      "category": "core_ml"
+    },
+    {
+      "id": "core_ml_07",
+      "text": "What is overfitting, and how can it be reduced?",
+      "round": "data_and_evaluation",
+      "difficulty": "medium",
+      "category": "core_ml"
+    },
+    {
+      "id": "core_ml_08",
+      "text": "When can accuracy be a misleading evaluation metric?",
+      "round": "data_and_evaluation",
+      "difficulty": "medium",
+      "category": "core_ml"
+    },
+    {
+      "id": "core_ml_09",
+      "text": "What do precision and recall measure?",
+      "round": "data_and_evaluation",
+      "difficulty": "medium",
+      "category": "core_ml"
+    },
+    {
+      "id": "core_ml_10",
+      "text": "Why is data preprocessing important before model training?",
+      "round": "data_and_evaluation",
+      "difficulty": "medium",
+      "category": "core_ml"
+    },
+    {
+      "id": "core_ml_11",
+      "text": "How would you handle missing values in a dataset?",
+      "round": "data_and_evaluation",
+      "difficulty": "medium",
+      "category": "core_ml"
+    },
+    {
+      "id": "core_ml_12",
+      "text": "What is cross-validation, and why is it useful?",
+      "round": "data_and_evaluation",
+      "difficulty": "medium",
+      "category": "core_ml"
+    }
+  ],
+  "generic_followups": [
+    {
+      "id": "fu_01",
+      "text": "Can you give one simple example?",
+      "round": "any",
+      "difficulty": "easy",
+      "category": "followup"
+    },
+    {
+      "id": "fu_02",
+      "text": "Can you explain that in one or two simple steps?",
+      "round": "any",
+      "difficulty": "easy",
+      "category": "followup"
+    },
+    {
+      "id": "fu_03",
+      "text": "Where would you use this in a small project?",
+      "round": "any",
+      "difficulty": "easy",
+      "category": "followup"
+    },
+    {
+      "id": "fu_04",
+      "text": "What is the main purpose of that?",
+      "round": "any",
+      "difficulty": "easy",
+      "category": "followup"
+    }
+  ]
+}

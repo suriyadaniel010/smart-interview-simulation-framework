@@ -1,0 +1,4 @@
+# Dev/test-only dependencies -- not needed to run the app, only to test and lint it.
+-r requirements.txt
+pytest==8.3.3
+ruff==0.6.9

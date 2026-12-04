@@ -1,0 +1,12 @@
+[tool.ruff]
+line-length = 200
+
+[tool.ruff.lint]
+# This codebase deliberately uses a dense, compact style throughout
+# (semicolon-joined statements, one-line if/else) rather than ruff's default
+# PEP8 stylistic rules -- linting for a style nobody intends to follow just
+# produces noise nobody fixes. Instead this selects the rules that catch
+# actual bugs: F = pyflakes (unused imports, undefined names, unused
+# variables, etc.) and E9 = real syntax errors. Style rules (E7xx statement
+# layout, E401/E402 import placement) are intentionally not selected.
+select = ["E9", "F"]

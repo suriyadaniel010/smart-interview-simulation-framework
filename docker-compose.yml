@@ -1,0 +1,116 @@
+name: smart_interview_final
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: interview_user
+      POSTGRES_PASSWORD: interview_pass
+      POSTGRES_DB: mock_interview_db
+    ports:
+      - "5450:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U interview_user -d mock_interview_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6390:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://interview_user:interview_pass@postgres:5432/mock_interview_db
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.1-pro-preview}
+      GEMINI_FALLBACK_MODEL: ${GEMINI_FALLBACK_MODEL:-gemini-2.5-pro}
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change_this_secret_in_production}
+      JWT_ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 60
+      CORS_ORIGINS: http://localhost:3100,http://127.0.0.1:3100
+      INTERVIEW_DURATION_MINUTES: ${INTERVIEW_DURATION_MINUTES:-10}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+      DEMO_ADMIN_AUTO_LOGIN: ${DEMO_ADMIN_AUTO_LOGIN:-true}
+      DEMO_ADMIN_NAME: ${DEMO_ADMIN_NAME:-Recruiter}
+      DISPLAY_TIMEZONE: ${DISPLAY_TIMEZONE:-Asia/Kolkata}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      EMAIL_FROM: ${EMAIL_FROM:-AI Recruitment Platform <onboarding@resend.dev>}
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:3100}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_USE_TLS: ${SMTP_USE_TLS:-true}
+      EMAIL_REMINDERS_ENABLED: ${EMAIL_REMINDERS_ENABLED:-true}
+      EMAIL_REMINDER_POLL_SECONDS: ${EMAIL_REMINDER_POLL_SECONDS:-60}
+      INTEGRITY_ENGINE_URL: http://integrity-engine:8100
+    ports:
+      - "8200:8000"
+    volumes:
+      - ./backend:/app
+      - backend_audio:/app/storage/audio
+      - backend_reports:/app/storage/reports
+      - backend_recordings:/app/storage/recordings
+
+  frontend:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8200
+      BACKEND_INTERNAL_URL: http://backend:8000
+      NEXT_PUBLIC_DIGITAL_HUMAN_EMBED_URL: ${NEXT_PUBLIC_DIGITAL_HUMAN_EMBED_URL:-}
+    ports:
+      - "3100:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+
+  integrity-engine:
+    build:
+      context: ./integrity-engine
+      dockerfile: ${INTEGRITY_DOCKERFILE:-Dockerfile.cpu}
+    restart: unless-stopped
+    environment:
+      DEVICE: ${INTEGRITY_DEVICE:-auto}
+      HF_TOKEN: ${HF_TOKEN:-}
+      MODEL_CACHE: /models
+      ANTISPOOF_MODEL_PATH: /models/antispoof/model.pt
+      SYNCNET_MODEL_PATH: /models/syncnet/model.pt
+    ports:
+      - "8300:8100"
+    volumes:
+      - integrity_models:/models
+
+volumes:
+  postgres_data:
+  redis_data:
+  backend_audio:
+  backend_reports:
+  backend_recordings:
+  integrity_models:

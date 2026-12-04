@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --glow-blue: 59, 130, 246;
+}
+
+html,
+body {
+  background: radial-gradient(circle at 20% 20%, #0b1120 0%, #05070f 60%, #020306 100%);
+  color: #e5e7eb;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.4);
+  border-radius: 8px;
+}
+
+.glass {
+  background: rgba(17, 24, 39, 0.55);
+  border: 1px solid rgba(96, 165, 250, 0.15);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-strong {
+  background: rgba(17, 24, 39, 0.75);
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #60a5fa, #93c5fd, #3b82f6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-primary {
+  @apply bg-accent-600 hover:bg-accent-500 transition-colors duration-200 text-white font-medium rounded-xl px-6 py-3 shadow-glow disabled:opacity-40 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply glass hover:border-accent-400/50 transition-colors duration-200 text-gray-200 font-medium rounded-xl px-6 py-3;
+}
+
+.input-field {
+  @apply w-full glass rounded-xl px-4 py-3 text-gray-100 placeholder-gray-500 outline-none focus:border-accent-400/60 transition-colors;
+}
+
+.login-grid {
+  background-image: linear-gradient(rgba(96,165,250,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(96,165,250,.055) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(circle at center, black, transparent 78%);
+}
+
+@keyframes humanIdle {
+  0%, 100% { transform: scale(1.02) translateY(0); }
+  50% { transform: scale(1.025) translateY(-2px); }
+}
+@keyframes humanSpeak {
+  0%, 100% { transform: scale(1.025) translateY(0); }
+  25% { transform: scale(1.033) translateY(-1px); }
+  50% { transform: scale(1.028) translateY(1px); }
+  75% { transform: scale(1.035) translateY(-1px); }
+}
+@keyframes humanListen {
+  0%, 100% { transform: scale(1.02) translateY(0) rotate(0deg); }
+  50% { transform: scale(1.025) translateY(-1px) rotate(0.15deg); }
+}
+.animate-humanIdle { animation: humanIdle 7s ease-in-out infinite; }
+.animate-humanSpeak { animation: humanSpeak .9s ease-in-out infinite; }
+.animate-humanListen { animation: humanListen 4s ease-in-out infinite; }
+
+/* Browser-native, no-key realistic avatar animation. The coordinates match
+   public/images/professional-interviewer.png. */
+.avatar-stage {
+  position: relative;
+  transform-origin: 50% 42%;
+  will-change: transform;
+}
+.avatar-stage-idle { animation: avatarBreathing 6.5s ease-in-out infinite; }
+.avatar-stage-speaking { animation: avatarSpeaking 1.8s ease-in-out infinite; }
+.avatar-stage-listening { animation: avatarListening 4.2s ease-in-out infinite; }
+
+.avatar-eyelid {
+  position: absolute;
+  top: 32.5%;
+  width: 4.2%;
+  height: 0;
+  border-radius: 50% 50% 45% 45%;
+  background: linear-gradient(to bottom, rgba(116,65,42,.97), rgba(77,38,26,.98));
+  transform: translate(-50%, -50%) scaleY(0);
+  transform-origin: center top;
+  opacity: 0;
+  pointer-events: none;
+  filter: blur(.2px);
+  transition: transform 55ms ease-in, height 55ms ease-in, opacity 35ms linear;
+}
+.avatar-eyelid-left { left: 46.15%; transform: translate(-50%, -50%) rotate(4deg) scaleY(0); }
+.avatar-eyelid-right { left: 54.12%; transform: translate(-50%, -50%) rotate(-4deg) scaleY(0); }
+.avatar-eyelid.avatar-blink {
+  height: 2.4%;
+  opacity: .98;
+}
+.avatar-eyelid-left.avatar-blink { transform: translate(-50%, -50%) rotate(4deg) scaleY(1); }
+.avatar-eyelid-right.avatar-blink { transform: translate(-50%, -50%) rotate(-4deg) scaleY(1); }
+
+.avatar-mouth {
+  position: absolute;
+  left: 50.12%;
+  top: 43.25%;
+  width: 5.35%;
+  height: 2.15%;
+  overflow: hidden;
+  border-radius: 48% 48% 52% 52%;
+  background: radial-gradient(ellipse at 50% 15%, #5b1c22 0%, #2b0c12 58%, #140407 100%);
+  box-shadow: 0 0 1px rgba(0,0,0,.9), inset 0 1px 2px rgba(0,0,0,.65);
+  transform-origin: center;
+  pointer-events: none;
+  transition: transform 58ms linear, opacity 90ms ease;
+}
+.avatar-teeth {
+  position: absolute;
+  top: 1%;
+  left: 13%;
+  width: 74%;
+  height: 29%;
+  border-radius: 0 0 50% 50%;
+  background: rgba(244,236,218,.92);
+}
+.avatar-tongue {
+  position: absolute;
+  left: 22%;
+  bottom: -2%;
+  width: 56%;
+  height: 32%;
+  border-radius: 55% 55% 20% 20%;
+  background: rgba(142,49,58,.8);
+}
+.avatar-mouth-speaking { animation: mouthMicroMotion .24s ease-in-out infinite alternate; }
+
+@keyframes avatarBreathing {
+  0%, 100% { transform: scale(1.008) translateY(0); }
+  50% { transform: scale(1.014) translateY(-1px); }
+}
+@keyframes avatarSpeaking {
+  0%, 100% { transform: scale(1.012) translate(0, 0) rotate(0deg); }
+  35% { transform: scale(1.017) translate(-.4px, -1px) rotate(-.08deg); }
+  70% { transform: scale(1.014) translate(.5px, 0) rotate(.08deg); }
+}
+@keyframes avatarListening {
+  0%, 100% { transform: scale(1.009) translateY(0) rotate(0deg); }
+  50% { transform: scale(1.014) translateY(-1px) rotate(.12deg); }
+}
+@keyframes mouthMicroMotion {
+  from { filter: brightness(.96); }
+  to { filter: brightness(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-stage,
+  .avatar-mouth-speaking { animation: none !important; }
+}
+
+.enterprise-grid {
+  background-image:
+    linear-gradient(rgba(59, 130, 246, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.035) 1px, transparent 1px),
+    radial-gradient(circle at 80% 10%, rgba(37, 99, 235, 0.12), transparent 32%);
+  background-size: 48px 48px, 48px 48px, auto;
+}

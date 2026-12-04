@@ -1,0 +1,7 @@
+-r requirements-core.txt
+torch>=2.4
+torchaudio>=2.4
+speechbrain>=1.0
+pyannote.audio>=3.3
+insightface>=0.7.3
+onnxruntime>=1.19
