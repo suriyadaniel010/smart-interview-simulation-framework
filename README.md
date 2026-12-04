@@ -45,7 +45,7 @@ Browser (Next.js)  ─────►  Backend API (FastAPI)  ─────►
 Requirements: Docker Desktop (running) and a Gemini API key.
 
 ```bash
-git clone https://github.com/<your-username>/smart-interview-simulation-framework.git
+git clone https://github.com/suriyadaniel010/smart-interview-simulation-framework.git
 cd smart-interview-simulation-framework
 cp .env.example .env        # then edit .env (see below)
 bash start.sh
